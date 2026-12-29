@@ -1,0 +1,11 @@
+{
+  "name": "LiquidGlass",
+  "description": "Cristal líquido con refracción, pantalla completa con letra y color según la carátula.",
+  "preview": "docs/img/inicio.jpg",
+  "readme": "README.md",
+  "usercss": "user.css",
+  "schemes": "color.ini",
+  "include": ["https://cdn.jsdelivr.net/gh/musicallyivan/LiquidGlass@main/theme.js"],
+  "authors": [{ "name": "musicallyivan", "url": "https://github.com/musicallyivan" }],
+  "tags": ["dark", "liquid glass", "glassmorphism", "lyrics", "fullscreen"]
+}

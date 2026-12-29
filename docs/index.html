@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LiquidGlass, tema de cristal para Spicetify</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--rim:inset 0 1px 0 #ffffff80,inset 0 -1px 0 #ffffff25,inset 0 0 0 1px #ffffff1c,inset 0 0 30px #ffffff0d,0 20px 50px #0007}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:#07080c;color:#fff;font:17px/1.6 Figtree,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:-80px;z-index:-1;background:url(img/pantalla.jpg) center/cover;filter:blur(55px) saturate(150%) brightness(.55)}
+.g{background:#ffffff12;backdrop-filter:blur(22px) saturate(160%);box-shadow:var(--rim);border-radius:32px}
+nav{position:sticky;top:12px;z-index:5;display:flex;gap:22px;justify-content:center;width:max-content;max-width:94vw;margin:12px auto;padding:10px 26px;border-radius:99px}
+a{color:#fff}nav a{text-decoration:none;font-weight:600}
+main{width:min(1040px,92vw);margin:auto}
+h1{font-size:clamp(52px,11vw,132px);font-weight:900;letter-spacing:-.04em;line-height:1;margin:70px 0 14px;text-align:center}
+.sub{text-align:center;max-width:34em;margin:0 auto 40px;opacity:.85}
+h2{font-size:34px;margin:90px 0 24px}
+.shot{padding:12px;position:relative;touch-action:none}
+img{display:block;width:100%;border-radius:22px}
+#lens{position:absolute;left:8%;top:55%;width:170px;height:170px;border-radius:50%;cursor:grab;box-shadow:var(--rim);backdrop-filter:blur(1px) brightness(1.12)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.grid div{padding:24px 28px}h3{margin:0 0 6px}p{margin:0 0 10px}
+.wide{grid-column:1/-1}
+pre{background:#0008;border-radius:18px;padding:18px;overflow-x:auto;font-size:14px}
+button{border:0;border-radius:99px;padding:10px 20px;color:#fff;background:#ffffff1f;box-shadow:var(--rim);font:600 15px Figtree,sans-serif;cursor:pointer}
+footer{text-align:center;margin:90px 0 40px;opacity:.75}
+</style></head><body>
+<nav class="g"><a href="#funciones">Funciones</a><a href="#instalar">Instalación</a><a href="https://github.com/musicallyivan/LiquidGlass">GitHub</a></nav>
+<main>
+<h1>LiquidGlass</h1>
+<p class="sub">Un tema para Spicetify que convierte Spotify en cristal líquido y toma sus colores de lo que estás escuchando. Arrastra la lente sobre la captura.</p>
+<div class="shot g"><img src="img/inicio.jpg" alt="Inicio de Spotify con LiquidGlass"><div id="lens" aria-hidden="true"></div></div>
+<h2 id="funciones">Funciones</h2>
+<div class="grid">
+<div class="g"><h3>Refracción</h3><p>La barra del reproductor curva la luz en los bordes y refleja el movimiento del ratón.</p></div>
+<div class="g"><h3>Color de la carátula</h3><p>El fondo y el acento cambian con cada canción.</p></div>
+<div class="g"><h3>Letra sincronizada</h3><p>En pantalla completa, con la línea actual resaltada. Pulsa una línea para saltar a ella.</p></div>
+<div class="g"><h3>Dos esquemas</h3><p>Grafito y Rosa, ambos oscuros.</p></div>
+<div class="g wide"><img src="img/letra.jpg" alt="Pantalla completa con letra"></div>
+</div>
+<h2 id="instalar">Instalación</h2>
+<div class="g" style="padding:28px">
+<h3>Desde Marketplace</h3><p>Abre Marketplace en Spotify, busca LiquidGlass en Themes e instálalo.</p>
+<h3>Manual</h3><p>Descarga <code>user.css</code>, <code>color.ini</code> y <code>theme.js</code> y ponlos en una carpeta <code>LiquidGlass</code> dentro de <code>%appdata%\spicetify\Themes</code> (Windows) o <code>~/.config/spicetify/Themes</code> (macOS y Linux). Después ejecuta:</p>
+<pre id="cmd">spicetify config current_theme LiquidGlass color_scheme Grafito
+spicetify config inject_css 1 replace_colors 1 inject_theme_js 1
+spicetify apply</pre>
+<button id="copy">Copiar comandos</button>
+</div>
+<footer>Hecho por musicallyivan. Proyecto no oficial, sin relación con Spotify.</footer>
+</main>
+<script>
+document.getElementById("copy").onclick=async e=>{try{await navigator.clipboard.writeText(document.getElementById("cmd").textContent);e.target.textContent="Copiado"}catch{e.target.textContent="Selecciona el texto y cópialo"}};
+const lens=document.getElementById("lens"),shot=lens.parentElement;
+lens.onpointerdown=e=>lens.setPointerCapture(e.pointerId);
+lens.onpointermove=e=>{if(!lens.hasPointerCapture(e.pointerId))return;const r=shot.getBoundingClientRect();
+lens.style.left=Math.max(0,Math.min(r.width-170,e.clientX-r.left-85))+"px";lens.style.top=Math.max(0,Math.min(r.height-170,e.clientY-r.top-85))+"px"};
+// Refracción (solo navegadores Chromium; en el resto queda el cristal simple)
+if(window.chrome){const s=170,c=document.createElement("canvas");c.width=c.height=s;const x=c.getContext("2d"),d=x.createImageData(s,s);
+for(let j=0;j<s;j++)for(let i=0;i<s;i++){const a=i-84.5,b=j-84.5,l=Math.hypot(a,b)||1,k=Math.max(0,Math.min(1,(l-45)/40))**2,p=(j*s+i)*4;d.data.set([128-a/l*k*127,128-b/l*k*127,128,255],p)}
+x.putImageData(d,0,0);
+document.body.insertAdjacentHTML("beforeend",`<svg width="0" height="0" style="position:absolute"><filter id="f" x="0" y="0" width="170" height="170" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="${c.toDataURL()}" width="170" height="170" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="60" xChannelSelector="R" yChannelSelector="G"/></filter></svg>`);
+lens.style.backdropFilter="url(#f) brightness(1.08)"}
+</script></body></html>
